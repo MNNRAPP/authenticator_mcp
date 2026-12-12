@@ -44,7 +44,10 @@ The `authenticator-mcp` tool can be configured by adding the following to your c
   "mcpServers": {
     "Authenticator App MCP": {
       "command": "npx",
-      "args": ["-y", "authenticator-mcp", "--access-token=YOUR-KEY"]
+      "args": ["-y", "authenticator-mcp"],
+      "env": {
+        "AUTHENTICATOR_ACCESS_TOKEN": "YOUR-KEY"
+      }
     }
   }
 }
@@ -57,13 +60,16 @@ The `authenticator-mcp` tool can be configured by adding the following to your c
   "mcpServers": {
     "Authenticator App MCP": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "authenticator-mcp", "--access-token=YOUR-KEY"]
+      "args": ["/c", "npx", "-y", "authenticator-mcp"],
+      "env": {
+        "AUTHENTICATOR_ACCESS_TOKEN": "YOUR-KEY"
+      }
     }
   }
 }
 ```
 
-Or you can set `AUTHENTICATOR_ACCESS_TOKEN` in the `env` field.
+The access token must be passed through the `AUTHENTICATOR_ACCESS_TOKEN` environment variable (or a `.env` file). Do not put it in `args`: command-line arguments are visible to other users on the same computer, so the `--access-token` option is ignored.
 
 ## Install Authenticator App · 2FA Desktop version
 

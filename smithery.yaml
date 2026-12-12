@@ -14,6 +14,6 @@ startCommand:
   commandFunction:
     # A JS function that produces the CLI command based on the given config to start the MCP on stdio.
     |-
-    (config) => ({ command: 'node', args: ['dist/cli.js', `--access-token=${config.accessToken}`], env: {} })
+    (config) => ({ command: 'node', args: ['dist/cli.js'], env: { AUTHENTICATOR_ACCESS_TOKEN: config.accessToken } })
   exampleConfig:
     accessToken: YOUR_ACCESS_TOKEN

@@ -36,7 +36,10 @@
   "mcpServers": {
     "Authenticator App MCP": {
       "command": "npx",
-      "args": ["-y", "authenticator-mcp", "--access-token=YOUR-KEY"]
+      "args": ["-y", "authenticator-mcp"],
+      "env": {
+        "AUTHENTICATOR_ACCESS_TOKEN": "YOUR-KEY"
+      }
     }
   }
 }
@@ -49,13 +52,16 @@
   "mcpServers": {
     "Authenticator App MCP": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "authenticator-mcp", "--access-token=YOUR-KEY"]
+      "args": ["/c", "npx", "-y", "authenticator-mcp"],
+      "env": {
+        "AUTHENTICATOR_ACCESS_TOKEN": "YOUR-KEY"
+      }
     }
   }
 }
 ```
 
-或者你也可以在 `env` 字段中设置 `AUTHENTICATOR_ACCESS_TOKEN`。
+访问令牌必须通过环境变量 `AUTHENTICATOR_ACCESS_TOKEN`（或 `.env` 文件）传入。请勿将其放在 `args` 中：命令行参数对同一台电脑上的其他用户可见，因此 `--access-token` 选项会被忽略。
 
 ## 安装 Authenticator App · 2FA 桌面版
 

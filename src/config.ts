@@ -48,9 +48,7 @@ export function getServerConfig(): ServerConfig {
 
   // Validate configuration
   if (!config.accessToken) {
-    console.error(
-      'AUTHENTICATOR_ACCESS_TOKEN is required (via the environment or a .env file)'
-    );
+    console.error('AUTHENTICATOR_ACCESS_TOKEN is required (via the environment or a .env file)');
     process.exit(1);
   }
   return config;
